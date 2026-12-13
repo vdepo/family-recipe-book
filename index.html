@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qWgj09AACWckgeubUyZs1Cyr59dUPvDBQxx5QR5i/hM=' 'sha256-PVtxyTiiXGlFyh69i2oipMUF+F/6VPo+gl0iIR7I/90='; script-src 'sha256-CFP1XE9jnKA3lXOS0JiHefka1za4KA6DkxNb7wD5yhE=' 'sha256-U80/9cv6Cswh0OsGtNrhcxMJ3Vcp0PmMC8voTiQAC7M=' 'sha256-mTqorn0MqzrBZ7+nWfKD0IEo9Dzp7JYJyIFT2zVVNr4='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-GoLPasOXG+kvmWTfGL9DoItsK2Gf3IXqPc9o7dP8UmI=' 'sha256-qWgj09AACWckgeubUyZs1Cyr59dUPvDBQxx5QR5i/hM='; script-src 'sha256-CFP1XE9jnKA3lXOS0JiHefka1za4KA6DkxNb7wD5yhE=' 'sha256-U80/9cv6Cswh0OsGtNrhcxMJ3Vcp0PmMC8voTiQAC7M=' 'sha256-mTqorn0MqzrBZ7+nWfKD0IEo9Dzp7JYJyIFT2zVVNr4='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#153f32"><title>Книга рецептов · 5</title><style>:root{--ink:#19392f;--forest:#153f32;--green:#285b46;--muted:#56695e;--cream:#f8f4e9;--paper:#fffdf7;--edge:#dbdfd1;--sage:#e6efdf;--clay:#98411e;--peach:#ffeddb;--gold:#ffcc88;--pad:clamp(16px,5vw,28px);--serif:Georgia,"Noto Serif",serif;--text:16px;--control:16px;--offset:145px;color:var(--ink);background:#e8e9de;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--text);line-height:1.55;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--offset)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul{margin:0}
@@ -526,6 +526,33 @@ html.enhanced:not(.listing):not(.bigger) .hero h1,.hero h1{font:500 clamp(28px,8
 .bigger .recipe.active header h2{font-size:1.35rem}
 .bigger2 .recipe.active h3.section,.bigger2 .recipe.active h3.method{font-size:1.02rem}
 @media(forced-colors:active){#tools .filters button,#start #prefs button,#endnotes button,#start .category{border:1px solid ButtonText}}
+/* V5.1: tighter listing top, quieter controls, aligned dish rows. */
+.listing #tools{padding-block:6px 2px}
+.listing #tools .filters{margin-top:0}
+#catalog .selectrow,#catalog #letters{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding-left:0;margin:0}
+#catalog #letters{margin-bottom:2px}
+#catalog .selectrow select,#catalog #letters select{padding:0 4px}
+#catalog>.between{margin:0;gap:6px}
+#catalog #more,#catalog #compact{background:transparent;color:var(--muted);border:0;border-bottom:1px solid var(--edge);border-radius:0;font-weight:500;padding:4px 2px}
+#catalog #more{justify-content:flex-start}
+#catalog #compact{justify-content:flex-end}
+#catalog #more[aria-expanded=true],#catalog #compact[aria-pressed=true]{background:var(--sage);color:var(--green);border-color:var(--green);border-radius:10px;font-weight:600;padding-inline:8px}
+#catalog #reset{padding-right:0}
+.dark #catalog #reset{color:var(--berry)}
+#results .row{align-items:flex-start;padding-right:0;gap:4px}
+#results .row a{padding:11px 4px 11px 0}
+#results .row .round{margin-top:3px;width:48px;height:48px}
+#results .row a small{align-items:flex-start}
+#results .row a small:before{margin-top:.42em}
+#results .row a small[data-kind=video]:before{margin-top:.22em}
+#results .row a small[data-kind=excerpt]:before,#results .row a small[data-kind=cut]:before{margin-top:.6em}
+.compact #results .row a{padding:8px 4px 8px 0}
+.compact #results .row .round{margin-top:0}
+.bigger #catalog .selectrow,.bigger #catalog #letters{gap:0 8px}
+.bigger #catalog .selectrow select,.bigger #catalog #letters select{padding-left:0}
+.bigger #catalog>.between{gap:2px}
+.bigger #catalog #more,.bigger #catalog #compact,.bigger #catalog #reset{justify-content:flex-start;padding-inline:0}
+@media(forced-colors:active){#catalog #more,#catalog #compact{border:1px solid ButtonText}}
 </style></head>
 <body id="home"><div class="shell">
 <div id="library">
