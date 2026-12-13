@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qWgj09AACWckgeubUyZs1Cyr59dUPvDBQxx5QR5i/hM=' 'sha256-PVtxyTiiXGlFyh69i2oipMUF+F/6VPo+gl0iIR7I/90='; script-src 'sha256-CFP1XE9jnKA3lXOS0JiHefka1za4KA6DkxNb7wD5yhE=' 'sha256-U80/9cv6Cswh0OsGtNrhcxMJ3Vcp0PmMC8voTiQAC7M=' 'sha256-YqLPdOTgH7qPj1u1Q77fiFQzC9pGBRxji+A+XCJnNsQ='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qWgj09AACWckgeubUyZs1Cyr59dUPvDBQxx5QR5i/hM=' 'sha256-PVtxyTiiXGlFyh69i2oipMUF+F/6VPo+gl0iIR7I/90='; script-src 'sha256-CFP1XE9jnKA3lXOS0JiHefka1za4KA6DkxNb7wD5yhE=' 'sha256-U80/9cv6Cswh0OsGtNrhcxMJ3Vcp0PmMC8voTiQAC7M=' 'sha256-mTqorn0MqzrBZ7+nWfKD0IEo9Dzp7JYJyIFT2zVVNr4='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#153f32"><title>Книга рецептов · 5</title><style>:root{--ink:#19392f;--forest:#153f32;--green:#285b46;--muted:#56695e;--cream:#f8f4e9;--paper:#fffdf7;--edge:#dbdfd1;--sage:#e6efdf;--clay:#98411e;--peach:#ffeddb;--gold:#ffcc88;--pad:clamp(16px,5vw,28px);--serif:Georgia,"Noto Serif",serif;--text:16px;--control:16px;--offset:145px;color:var(--ink);background:#e8e9de;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--text);line-height:1.55;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--offset)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul{margin:0}
@@ -700,8 +700,10 @@ function readEntries(){
  const data=$('bookdata').textContent;let m;
  while((m=entry.exec(data))){
   const id=m[1],g=m[2],status=m[3],label=unpack(m[4]),name=unpack(m[5]),title=fold(name),body=m[6];
+  const itemCount=(body.match(/<p class="item">/g)||[]).length;
+  const stepCount=status==='steps'?(body.match(/<p class="step">/g)||[]).length:0;
   const count=(body.match(/<p class="(?:item|step)">/g)||[]).length;
-  const row={id,name,label,g,status,body,title,count,letter:title.charAt(0).toUpperCase(),marks:[],el:null,node:null,
+  const row={id,name,label,g,status,body,title,count,itemCount,stepCount,letter:title.charAt(0).toUpperCase(),marks:[],el:null,node:null,
    get items(){
     if(!this._items){
      const rows=[],pattern=/<p class="item">(.+?)<\/p>/g;let it;
@@ -830,12 +832,17 @@ function toggleHeart(row,button){
  if(hearts){renderKey=null;if(!opened){refresh();if(!button.isConnected)fav.focus({preventScroll:true})}}
  tip((saved.has(row.id)?'В избранном':'Убрано из избранного')+(volatile?' · только до закрытия страницы':''));
 }
+function plural(n,one,few,many){const a=n%100,b=n%10;return n+' '+(a>10&&a<20?many:b===1?one:b>1&&b<5?few:many)}
+function rowSummary(row){
+ const items=plural(row.itemCount,'позиция','позиции','позиций');
+ return row.status==='steps'&&row.stepCount>0?items+' · '+plural(row.stepCount,'шаг','шага','шагов'):items+' · '+notes[row.status];
+}
 function makeRow(row){
  if(row.node)return row.node;
  const node=$('row').content.firstElementChild.cloneNode(true),a=node.querySelector('a'),b=node.querySelector('button');
  a.href='#'+row.id;a.id='go-'+row.id;
  a.querySelector('span').textContent=row.name+(row.label.includes(' · ')?' · '+row.label.split(' · ').pop():'');
- const small=a.querySelector('small');small.dataset.kind=row.status;small.textContent=notes[row.status];small.classList.toggle('ready',row.status==='steps');
+ const small=a.querySelector('small');small.dataset.kind=row.status;small.textContent=rowSummary(row);small.classList.toggle('ready',row.status==='steps');
  b.addEventListener('click',()=>toggleHeart(row,b));labelHeart(b,row);
  row.node=node;return node;
 }
