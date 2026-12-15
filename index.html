@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'sha256-O+QZkojLfhSJS0mGuQO2QNHYCSPCfrk48odUvMymgQo=' 'sha256-qWgj09AACWckgeubUyZs1Cyr59dUPvDBQxx5QR5i/hM='; script-src 'sha256-CFP1XE9jnKA3lXOS0JiHefka1za4KA6DkxNb7wD5yhE=' 'sha256-iCuGnjGf/L5SBtBGNwdTlOE4tz31f/kGS0WcV+zbrwg=' 'sha256-U80/9cv6Cswh0OsGtNrhcxMJ3Vcp0PmMC8voTiQAC7M='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'sha256-5ZFFFwJ8LVaGLobmc/C48AJvgoEMDVhj2Ec9qYIrCOI=' 'sha256-qWgj09AACWckgeubUyZs1Cyr59dUPvDBQxx5QR5i/hM='; script-src 'sha256-CFP1XE9jnKA3lXOS0JiHefka1za4KA6DkxNb7wD5yhE=' 'sha256-FWGreVMPl1fTuaJv2/wm7LhiZGn4NC3EE/YvID5Q/FM=' 'sha256-U80/9cv6Cswh0OsGtNrhcxMJ3Vcp0PmMC8voTiQAC7M='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#153f32"><title>Книга рецептов · 5</title><style>:root{--ink:#19392f;--forest:#153f32;--green:#285b46;--muted:#56695e;--cream:#f8f4e9;--paper:#fffdf7;--edge:#dbdfd1;--sage:#e6efdf;--clay:#98411e;--peach:#ffeddb;--gold:#ffcc88;--pad:clamp(16px,5vw,28px);--serif:Georgia,"Noto Serif",serif;--text:16px;--control:16px;--offset:145px;color:var(--ink);background:#e8e9de;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--text);line-height:1.55;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--offset)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul{margin:0}
@@ -575,7 +575,8 @@ html.enhanced:not(.listing):not(.bigger) .hero h1,.hero h1{font:500 clamp(28px,8
 .bigger .vltWeekBtns{justify-content:flex-start;flex-wrap:wrap}
 .rowThumb{width:54px;height:54px;object-fit:cover;border-radius:11px;flex:none;margin:8px 0 8px 12px;background:var(--sage)}
 .compact .rowThumb{width:40px;height:40px;border-radius:8px;margin:4px 0 4px 6px}
-.recipePhoto{width:100%;max-height:240px;object-fit:cover;border-radius:14px;display:block;margin:12px 0 6px;background:var(--sage)}
+.recipePhoto{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block;margin:12px 0 3px;background:var(--sage)}
+.recipePhotoNote{font-size:11px;color:var(--muted);margin:0 0 8px;opacity:.8}
 </style></head>
 <body id="home"><div class="shell">
 <div id="library">
@@ -893,7 +894,7 @@ function rowSummary(row){
 function makeRow(row){
  if(row.node)return row.node;
  const node=$('row').content.firstElementChild.cloneNode(true),a=node.querySelector('a'),b=node.querySelector('button');
- const thumb=document.createElement('img');thumb.className='rowThumb';thumb.src='img/'+row.id+'.webp?v=2';thumb.alt='';thumb.loading='lazy';thumb.decoding='async';thumb.onerror=()=>thumb.remove();
+ const thumb=document.createElement('img');thumb.className='rowThumb';thumb.src='img/'+row.id+'.webp?v=3';thumb.alt='';thumb.loading='lazy';thumb.decoding='async';thumb.onerror=()=>thumb.remove();
  node.insertBefore(thumb,a);
  a.href='#'+row.id;a.id='go-'+row.id;
  a.querySelector('span').textContent=row.name+(row.label.includes(' · ')?' · '+row.label.split(' · ').pop():'');
@@ -1819,8 +1820,10 @@ const vault=(()=>{
   },'vltCopyTitle');
   row.el.querySelector('header').append(articleButton,weekButton,copyButton);
   if(!row.el.querySelector('.recipePhoto')){
-   const pic=document.createElement('img');pic.className='recipePhoto';pic.src='img/'+row.id+'.webp?v=2';pic.alt='';pic.loading='lazy';pic.decoding='async';pic.onerror=()=>pic.remove();
-   row.el.querySelector('header').after(pic);
+   const pic=document.createElement('img');pic.className='recipePhoto';pic.src='img/'+row.id+'.webp?v=3';pic.alt='';pic.loading='lazy';pic.decoding='async';
+   const note=document.createElement('p');note.className='recipePhotoNote';note.textContent='Пример подачи';
+   pic.onerror=()=>{pic.remove();note.remove();};
+   row.el.querySelector('header').after(pic,note);
   }
  }
  $('shopping').onclick=shopping;$('backup').onclick=backup;
